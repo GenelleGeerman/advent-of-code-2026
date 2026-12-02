@@ -16,6 +16,8 @@ for kvp in m{
 tup.push((kvp.0,kvp.1));
 }
 tup.sort_by(|a,b| b.1.cmp(&a.1));
-let output = tup[0].0 * tup[1].0 * tup[2].0;
-    println!("{:?}", output);
+let output_part_one = tup[0].0 * tup[1].0 * tup[2].0;
+let output_part_two = tup[tup.len()-1].0 * tup[tup.len()-2].0 * tup[tup.len()-3].0;
+    println!("part 1 = {:?}", output_part_one);
+    println!("part 2 = {:?}", output_part_two);
 }
