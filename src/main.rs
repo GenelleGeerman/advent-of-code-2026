@@ -44,7 +44,7 @@ fn day_two(input: String) -> (i32, i32) {
     let mut position = 'r';
 
     let mut output_part_one = 0;
-
+    println!("  --  Part 1  --  ");
     for waypoint in input.lines().next().unwrap().chars() {
         let mut val = ((color_map[&waypoint] - color_map[&position]) + 6) % 6;
         if waypoint == position {
@@ -56,10 +56,30 @@ fn day_two(input: String) -> (i32, i32) {
         );
         position = waypoint;
         output_part_one += val;
+
         input_two.push(waypoint);
     }
-    input_two.sort_by(|a, b|);
+
+    println!("  --  Part 2  --  ");
     let mut output_part_two: i32 = 0;
+
+    color_map.insert('r', 6);
+    color_map.insert('o', 1);
+    color_map.insert('y', 2);
+    color_map.insert('g', 3);
+    color_map.insert('b', 4);
+    color_map.insert('v', 5);
+    input_two.sort_by(|a, b| color_map[b].cmp(&color_map[a]));
+    position = 'r';
+    for waypoint in input_two {
+        let mut val = ((color_map[&waypoint] - color_map[&position]) + 6) % 6;
+        if waypoint == position {
+            val = 6;
+        }
+        position = waypoint;
+        output_part_two += val;
+    }
+    println!();
     return (output_part_one, output_part_two);
 }
 
