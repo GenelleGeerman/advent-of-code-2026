@@ -32,27 +32,21 @@ pub fn day_three(input: String) -> (i32, i32) {
             }
 
             for diag_one in trees.clone() {
-                let diag_two = (diag_one.1 - tree.1, diag_one.0 - tree.0);
-                let diag_three = (diag_one.0 - diag_two.0, diag_one.1 + diag_two.1);
+                let diff = (diag_one.0 - tree.0, diag_one.1 - tree.1);
+                let diag_two = (tree.0 - diff.1, tree.1 + diff.0);
                 if diag_one.1 <= tree.1 || diag_one.0 == tree.0 {
                     continue;
                 }
-
-                if !trees.contains(&diag_two) || !trees.contains(&diag_three) {
-                    println!("--- fail ---");
-                    println!("t: {}, {}", tree.0, tree.1);
-                    println!("1: {}, {}", diag_one.0, diag_one.1);
-                    println!("2: {}, {}", diag_two.0, diag_two.1);
-                    println!("3: {}, {}", diag_three.0, diag_three.1);
-                    println!();
+                let diff2 = (tree.0 - diag_two.0, tree.1 - diag_two.1);
+                let diag_three = (diag_two.0 - diff2.1, diag_two.1 + diff2.0);
+                if diag_two.1 <= tree.1
+                    || diag_three.1 <= tree.1
+                    || !trees.contains(&diag_two)
+                    || !trees.contains(&diag_three)
+                {
                     continue;
                 }
-                println!("--- success! ---");
-                println!("t: {}, {}", tree.0, tree.1);
-                println!("1: {}, {}", diag_one.0, diag_one.1);
-                println!("2: {}, {}", diag_two.0, diag_two.1);
-                println!("3: {}, {}", diag_three.0, diag_three.1);
-                println!();
+
                 part_2 += 1;
             }
         }
@@ -210,5 +204,35 @@ mod tests {
             .to_string(),
         );
         assert_eq!(6, output.1);
+    }
+
+    #[test]
+    fn day_three_test_17() {
+        let output = day_three(
+            "#.###
+.##.#
+##.##
+.#.#.
+.##.#
+"
+            .to_string(),
+        );
+        assert_eq!(5, output.1);
+    }
+
+    #[test]
+    fn day_three_test_18() {
+        let output = day_three(
+            "#######
+#######
+#######
+#######
+#######
+#######
+#######
+"
+            .to_string(),
+        );
+        assert_eq!(196, output.1);
     }
 }
