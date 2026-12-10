@@ -120,119 +120,55 @@ mod tests {
 
     #[test]
     fn day_three_test_11() {
-        let output = day_three(
-            "#...#
-.....
-.....
-.....
-#...#"
-                .to_string(),
-        );
+        let output = day_three("#...#\n.....\n.....\n.....\n#...#".to_string());
         assert_eq!(1, output.1);
     }
 
     #[test]
     fn day_three_test_12() {
-        let output = day_three(
-            ".#...
-....#
-.....
-#....
-...#.
-"
-            .to_string(),
-        );
+        let output = day_three(".#...\n....#\n.....\n#....\n...#.\n".to_string());
         assert_eq!(1, output.1);
     }
 
     #[test]
     fn day_three_test_13() {
-        let output = day_three(
-            "..#..
-.....
-#...#
-.....
-..#.."
-                .to_string(),
-        );
+        let output = day_three("..#..\n.....\n#...#\n.....\n..#..".to_string());
         assert_eq!(1, output.1);
     }
 
     #[test]
     fn day_three_test_14() {
         let output = day_three(
-            "....#..
-.......
-#......
-.......
-......#
-.......
-..#....
-"
-            .to_string(),
+            "....#..\n.......\n#......\n.......\n......#\n.......\n..#....\n".to_string(),
         );
         assert_eq!(1, output.1);
     }
 
     #[test]
     fn day_three_test_15() {
-        let output = day_three(
-            "#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#
-"
-            .to_string(),
-        );
+        let output =
+            day_three("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#".to_string());
         assert_eq!(6, output.1);
     }
 
     #[test]
     fn day_three_test_16() {
         let output = day_three(
-            "..#....
-....#..
-.#....#
-...#...
-#....#.
-..#....
-....#..
-"
-            .to_string(),
+            "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..\n".to_string(),
         );
         assert_eq!(6, output.1);
     }
 
     #[test]
     fn day_three_test_17() {
-        let output = day_three(
-            "#.###
-.##.#
-##.##
-.#.#.
-.##.#
-"
-            .to_string(),
-        );
+        let output = day_three("#.###\n.##.#\n##.##\n.#.#.\n.##.#\n".to_string());
         assert_eq!(5, output.1);
     }
 
     #[test]
     fn day_three_test_18() {
-        let output = day_three(
-            "#######
-#######
-#######
-#######
-#######
-#######
-#######
-"
-            .to_string(),
-        );
+        let output =
+            day_three("#######\n#######\n#######\n#######\n#######\n#######\n#######".to_string());
         assert_eq!(196, output.1);
     }
 }
