@@ -55,89 +55,89 @@ pub fn day_three(input: String) -> (i32, i32) {
 }
 
 #[cfg(test)]
-mod tests {
+mod day_3_tests {
     use super::*;
     #[test]
-    fn day_three_test_1() {
+    fn test_1() {
         let output = day_three("#...#\n.....\n.....\n.....\n#...#".to_string());
         assert_eq!(1, output.0);
     }
 
     #[test]
-    fn day_three_test_2() {
+    fn test_2() {
         let output = day_three(".#..#\n.....\n.....\n.#..#\n.....".to_string());
         assert_eq!(1, output.0);
     }
 
     #[test]
-    fn day_three_test_3() {
+    fn test_3() {
         let output = day_three(".....\n.....\n.##..\n.##..\n.....".to_string());
         assert_eq!(1, output.0);
     }
 
     #[test]
-    fn day_three_test_4() {
+    fn test_4() {
         let output = day_three("#.###\n.##.#\n##.##\n.#.#.\n.##.#".to_string());
         assert_eq!(1, output.0);
     }
 
     #[test]
-    fn day_three_test_5() {
+    fn test_5() {
         let output = day_three("#..#\n.##.\n.##.\n#..#".to_string());
         assert_eq!(2, output.0);
     }
 
     #[test]
-    fn day_three_test_6() {
+    fn test_6() {
         let output = day_three("#...#\n.....\n..#.#\n.....\n#.#.#".to_string());
         assert_eq!(2, output.0);
     }
 
     #[test]
-    fn day_three_test_7() {
+    fn test_7() {
         let output =
             day_three("#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#".to_string());
         assert_eq!(2, output.0);
     }
 
     #[test]
-    fn day_three_test_8() {
+    fn test_8() {
         let output = day_three(".##..\n.##.#\n.....\n#.##.\n..##.".to_string());
         assert_eq!(2, output.0);
     }
 
     #[test]
-    fn day_three_test_9() {
+    fn test_9() {
         let output = day_three("#.#.#\n.....\n#.#.#\n.....\n#.#.#".to_string());
         assert_eq!(5, output.0);
     }
 
     #[test]
-    fn day_three_test_10() {
+    fn test_10() {
         let output = day_three("#####\n#####\n#####\n#####\n#####".to_string());
         assert_eq!(30, output.0);
     }
 
     #[test]
-    fn day_three_test_11() {
+    fn test_11() {
         let output = day_three("#...#\n.....\n.....\n.....\n#...#".to_string());
         assert_eq!(1, output.1);
     }
 
     #[test]
-    fn day_three_test_12() {
+    fn test_12() {
         let output = day_three(".#...\n....#\n.....\n#....\n...#.\n".to_string());
         assert_eq!(1, output.1);
     }
 
     #[test]
-    fn day_three_test_13() {
+    fn test_13() {
         let output = day_three("..#..\n.....\n#...#\n.....\n..#..".to_string());
         assert_eq!(1, output.1);
     }
 
     #[test]
-    fn day_three_test_14() {
+    fn test_14() {
         let output = day_three(
             "....#..\n.......\n#......\n.......\n......#\n.......\n..#....\n".to_string(),
         );
@@ -145,14 +145,14 @@ mod tests {
     }
 
     #[test]
-    fn day_three_test_15() {
+    fn test_15() {
         let output =
             day_three("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#".to_string());
         assert_eq!(6, output.1);
     }
 
     #[test]
-    fn day_three_test_16() {
+    fn test_16() {
         let output = day_three(
             "..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..\n".to_string(),
         );
@@ -160,13 +160,13 @@ mod tests {
     }
 
     #[test]
-    fn day_three_test_17() {
+    fn test_17() {
         let output = day_three("#.###\n.##.#\n##.##\n.#.#.\n.##.#\n".to_string());
         assert_eq!(5, output.1);
     }
 
     #[test]
-    fn day_three_test_18() {
+    fn test_18() {
         let output =
             day_three("#######\n#######\n#######\n#######\n#######\n#######\n#######".to_string());
         assert_eq!(196, output.1);

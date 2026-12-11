@@ -3,6 +3,7 @@ mod day1;
 mod day2;
 mod day3;
 mod day4;
+mod day5;
 
 fn main() {
     println!("--- Day 1 ---");
@@ -21,7 +22,12 @@ fn main() {
     println!("part 2 = {:?}", day_three_output.1);
 
     println!("--- Day 4 ---");
-    let day_three_output = day4::day_four(fs::read_to_string("./inputs/day_four").unwrap());
-    println!("part 1 = {:?}", day_three_output.0);
-    println!("part 2 = {:?}", day_three_output.1);
+    let day_two_output = day4::day_four(fs::read_to_string("./inputs/day_four").unwrap());
+    println!("part 1 = {:?}", day_two_output.0);
+    println!("part 2 = {:?}", day_two_output.1);
+
+    println!("--- Day 5 ---");
+    let day_five_output = day5::day_five(fs::read_to_string("./inputs/day_five").unwrap());
+    println!("part 1 = {:?}", day_five_output.0);
+    println!("part 2 = {:?}", day_five_output.1);
 }

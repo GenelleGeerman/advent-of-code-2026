@@ -58,56 +58,56 @@ pub fn day_four(input: String) -> (i32, i32) {
 }
 
 #[cfg(test)]
-mod tests {
+mod day_4_tests {
     use super::*;
     #[test]
-    fn day_four_test_1() {
+    fn test_1() {
         let output = day_four("?????".to_string());
         assert_eq!(1, output.0);
     }
 
     #[test]
-    fn day_four_test_2() {
+    fn test_2() {
         let output = day_four("rrrrrrrr".to_string());
         assert_eq!(1, output.0);
     }
     #[test]
-    fn day_four_test_3() {
+    fn test_3() {
         let output = day_four("rgbrgbrgb".to_string());
         assert_eq!(3, output.0);
     }
     #[test]
-    fn day_four_test_4() {
+    fn test_4() {
         let output = day_four("o??v???y".to_string());
         assert_eq!(5, output.0);
     }
 
     #[test]
-    fn day_four_test_5() {
+    fn test_5() {
         let output = day_four("rgbrgbrgbr".to_string());
         assert_eq!(3, output.0);
     }
 
     #[test]
-    fn day_four_test_6() {
+    fn test_6() {
         let output = day_four("??bg?v??".to_string());
         assert_eq!(4, output.0);
     }
 
     #[test]
-    fn day_four_test_7() {
+    fn test_7() {
         let output = day_four("?rv".to_string());
         assert_eq!(2, output.0);
     }
 
     #[test]
-    fn day_four_test_8() {
+    fn test_8() {
         let output = day_four("??v".to_string());
         assert_eq!(1, output.0);
     }
 
     #[test]
-    fn day_four_test_9() {
+    fn test_9() {
         let output = day_four(
             "rgbrgbrgbr
 ?rv
@@ -122,25 +122,25 @@ o??v???y
     }
 
     #[test]
-    fn day_four_test_10() {
+    fn test_10() {
         let output = day_four("v?g".to_string());
         assert_eq!(3, output.0);
     }
 
     #[test]
-    fn day_four_test_11() {
+    fn test_11() {
         let output = day_four("b???y?".to_string());
         assert_eq!(3, output.0);
     }
 
     #[test]
-    fn day_four_test_12() {
+    fn test_12() {
         let output = day_four("??v?g".to_string());
         assert_eq!(3, output.0);
     }
 
     #[test]
-    fn day_four_test_13() {
+    fn test_13() {
         let output = day_four(
             "rgbrgbrgbr
 ?rv
