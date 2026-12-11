@@ -1,48 +1,60 @@
 use std::collections::HashSet;
 
 pub fn day_four(input: String) -> (i32, i32) {
-    let mut part1: i32 = 0;
-    for line in input.lines() {
-        let char_count = line
-            .chars()
-            .filter(|q| q.ne(&'?'))
-            .collect::<HashSet<char>>()
-            .len();
-        if char_count <= 1 {
-            part1 += 1;
-            continue;
-        }
-        let line_char: Vec<char> = line.chars().collect();
-        let mut cmd: Vec<char> = Vec::new();
-        'outer: for pos in char_count..line_char.len() + 1 {
-            cmd.clear();
-            for i in 0..line.len() {
-                let x = *line_char.get(i).unwrap_or(&'?');
-                let y = *line_char.get(pos + i).unwrap_or(&'?');
-                if x == '?' && y == '?' {
-                    continue;
-                } else if x != '?' {
-                    if cmd.get(i % pos).is_some_and(|c| c.eq(&'?')) {
-                        cmd.insert(i % pos, x);
-                    }
-                    if cmd.get(i % pos).is_some_and(|c| c.ne(&x)) {
-                        continue 'outer;
-                    }
-                }
+    fn read_loop(input: String) -> i32 {
+        let mut output: i32 = 0;
 
-                if x != y {
-                    continue 'outer;
+        for line in input.lines() {
+            let char_count = line
+                .chars()
+                .filter(|q| q.ne(&'?'))
+                .collect::<HashSet<char>>()
+                .len();
+            if char_count <= 1 {
+                output += 1;
+                continue;
+            }
+            let line_char: Vec<char> = line.chars().collect();
+            let mut cmd: Vec<char> = Vec::new();
+            'outer: for pos in char_count..line_char.len() + 1 {
+                cmd.clear();
+                for i in 0..pos {
+                    let mut x = *line_char.get(i).unwrap_or(&'?');
+                    for j in 0..line.len() {
+                        let y = *line_char.get(j).unwrap_or(&'?');
+                        let z = *line_char.get(pos).unwrap_or(&'?');
+
+                        if j % pos != i {
+                            continue;
+                        }
+
+                        if x == '?' && y != '?' {
+                            x = y;
+                            continue;
+                        }
+
+                        if x != '?' && y == '?' {
+                            continue;
+                        }
+
+                        if x != y {
+                            continue 'outer;
+                        }
+                    }
                 }
+                if pos == 0 {
+                    output += 1;
+                }
+                output += pos as i32;
+                break;
             }
-            if pos == 0 {
-                part1 += 1;
-            }
-            part1 += pos as i32;
-            break;
         }
+        return output;
     }
 
-    return (part1, 0);
+    let mut part2: String = String::new();
+    input.lines().for_each(|l| part2.push_str(l));
+    return (read_loop(input), read_loop(part2));
 }
 
 #[cfg(test)]
@@ -125,5 +137,20 @@ o??v???y
     fn day_four_test_12() {
         let output = day_four("??v?g".to_string());
         assert_eq!(3, output.0);
+    }
+
+    #[test]
+    fn day_four_test_13() {
+        let output = day_four(
+            "rgbrgbrgbr
+?rv
+o??v???y
+??bg?v??
+??b?????
+???
+"
+            .to_string(),
+        );
+        assert_eq!(29, output.1);
     }
 }
